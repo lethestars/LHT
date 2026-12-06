@@ -130,4 +130,5 @@ python3 scripts/build_fullbook.py
 |:--|:--|
 | [canon-registry.md](canon-registry.md) | 进度、伏笔、分章登记、角色动态状态 |
 | [quality-benchmarks.md](quality-benchmarks.md) | 参照章索引、质量标记、创作前步骤 |
+| [plot-template.md](plot-template.md) | 新章剧情构思流水线、现实逻辑红线、八问质检门禁与创意库 |
 | [reference.md](reference.md) | 审核模板、人设/大纲条目模板 |
