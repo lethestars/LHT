@@ -77,6 +77,8 @@ description: >-
 - [ ] 剧情大纲.md：第四节速览 + 第五节该章详述 + 第三节伏笔 + 第七节 H 统计
 - [ ] 人物设定.md：关系索引（本章每个直接对戏角色，写清章号与肉戏/剧情分工）
 - [ ] canon-registry.md：§1 最新章 + §2 伏笔 + §3 追加一行 + §4 角色最近状态
+- [ ] python3 scripts/prose_audit.py --latest  # 第一阶段正文自动硬检（零严重项）
+- [ ] 对照 audit-workflow.md 完成第二阶段中文小说精审
 - [ ] python3 scripts/canon_check.py   # 检查登记与正文是否脱节
 - [ ] python3 scripts/build_fullbook.py  # 全本整合（用户未禁止时）
 - [ ] Git commit 仅用户明确要求时
@@ -105,16 +107,20 @@ description: >-
 | 项 | 规则 |
 |:--|:--|
 | 数值 | ≤30/10/60吋；仅首次露出+高潮；禁 soft 态数字；禁 Xcm×Ycm 连写 |
-| 勃起 | 半软→刺激→充血 |
+| 勃起 | 半软→刺激→充血（约十几秒，禁以分钟计） |
 | 双龙 | 仅同穴双根同时 |
-| 语言 | 简体中文；无英文 |
+| 语言 | 简体中文；0 英文、0 阿拉伯数字、0 `**`、0 `×` |
 | 胸部 | 胸肌/巨胸；少拟物比喻 |
+| 禁区 | 全书禁吻戏；对话禁「龟头」与目测报精确尺寸；禁喊口号式高潮 |
 
 ---
 
 ## 工具脚本
 
 ```bash
+# 正文自动审核（第一阶段规则硬检）
+python3 scripts/prose_audit.py --latest
+
 # Canon 与正文/大纲是否基本同步
 python3 scripts/canon_check.py
 
@@ -128,6 +134,7 @@ python3 scripts/build_fullbook.py
 
 | 文件 | 用途 |
 |:--|:--|
+| [audit-workflow.md](audit-workflow.md) | 两阶段正文自动审核流程（脚本硬检 + 六维中文小说精审清单） |
 | [canon-registry.md](canon-registry.md) | 进度、伏笔、分章登记、角色动态状态 |
 | [quality-benchmarks.md](quality-benchmarks.md) | 参照章索引、质量标记、创作前步骤 |
 | [plot-template.md](plot-template.md) | 新章剧情构思流水线、现实逻辑红线、八问质检门禁与创意库 |
