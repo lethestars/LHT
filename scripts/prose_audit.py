@@ -33,7 +33,7 @@ AGE_RE = re.compile(r"(?:十[八九]|二十[一二三四五六七八九]?|三十
 
 # 绝对红线词（严重）
 BANNED_SEVERE: list[tuple[str, re.Pattern[str], str]] = [
-    ("禁吻红线", re.compile(r"(?<!吻)吻(?!合)"), "全书禁吻戏，请改用啃咬/贴颈/蹭脸等猛男动作"),
+    ("禁吻红线", re.compile(r"(?<!口)(?<!吻)吻(?!合)"), "全书禁吻戏，请改用啃咬/贴颈/蹭脸等猛男动作"),
     ("违禁套话/怪词", re.compile(r"排山倒海|暴力美学|老奶妈|泄完|快拍"), "踩雷套话或生造怪词，请替换为自然中文表达"),
     ("指令式高潮", re.compile(r"一起.{0,8}(?:收尾|灌透|射完|结束)|灌透收尾"), "高潮须生理自然触发，禁喊口号式指令高潮"),
 ]
@@ -151,14 +151,14 @@ def audit_file(path: str) -> tuple[list[Finding], dict[str, object]]:
                 findings.append(Finding("中等", cat, idx, snippet(stripped, m.start(), m.end()), tip))
 
         # 4. 特定角色称呼/口癖红线
-        if has_ajie:
+        if has_ajie and re.search(r"邵晓杰|阿杰", stripped):
             for m in re.finditer(r"老子|老赵", stripped):
                 findings.append(
                     Finding("严重", "人设口癖/称呼", idx, snippet(stripped, m.start(), m.end()), "阿杰不说「老子」，称赵霆宇为「赵队」而非「老赵」")
                 )
             for m in re.finditer(r"刺头", stripped):
                 findings.append(Finding("中等", "人设用词", idx, snippet(stripped, m.start(), m.end()), "阿杰/杰楷已成长，慎用「刺头」标签"))
-        elif has_jiekai:
+        elif has_jiekai and re.search(r"陈杰楷|杰楷", stripped):
             for m in re.finditer(r"刺头", stripped):
                 findings.append(Finding("中等", "人设用词", idx, snippet(stripped, m.start(), m.end()), "杰楷慎用「刺头」标签"))
 

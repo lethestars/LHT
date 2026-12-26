@@ -63,7 +63,7 @@ def main() -> int:
         print("WARN: 缺少 canon-registry.md")
 
     chars = read(CHARS)
-    if "17人平等主角团" not in chars and "17人" not in chars:
+    if "18人平等主角团" not in chars and "18人" not in chars:
         print("WARN: 人物设定.md 主角团人数描述可能过时")
 
     if "截至第39章" in chars or "截至第29章" in chars or "截至第26章" in chars:
